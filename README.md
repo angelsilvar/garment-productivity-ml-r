@@ -1,26 +1,26 @@
-# Warehouse-Dataset
-ML Projects Using datasets from R packages 
+# Garment Productivity Prediction (R)
 
+Final project for a statistics course at California State University, Long Beach (May 2022). The goal is to predict garment team productivity from team and production characteristics (idle time, incentive, number of workers, and similar).
 
-This project uses built-in dataset from R package found in the code with the files. 
-The purpose of this porject is to analyst the warehouse dataset, and preduct levels of productivity using Classification and Regression Models for 
-Statistical Inference. 
-------------------
-Models Used: 
+## Approach
+The response, `actual_productivity`, is a value between 0 and 1, so it is converted to a binary target (1 when it is 0.8 or higher). An 80/20 train/test split is used.
 
-Logistic
-Lasso
-------------------
-Tree Based Models: 
+**Models compared**
+- Logistic regression and lasso
+- Tree, pruned tree, random forest, gradient boosting and out-of-bag error
+- Support vector machines (linear, polynomial and radial kernels)
 
-Tree Model + Pruned Tree Model
-Random Forest 
-Gradient Boosting 
-Out of the Bag 
-----------------------
-Support Vector Machine: 
-Radial, Polynomial, and Linear types used. 
+Predictions were then made at the average, average plus or minus one standard deviation, maximum and minimum values of the significant variables.
 
-Predictions were made using aveage, standard deviations +/- average, maximum value, and minimum value for the significant variables found using the models. 
-Results are found on the PDF file. 
+## Files
+| File | Description |
+|---|---|
+| `Classification Models.Rmd` | R Markdown analysis |
+| `Warehouse Dataset.pdf` | Final report with results |
 
+## Running it
+The data file is not included in this repository. Update the file path in the first data chunk of the `.Rmd` before knitting.
+
+**Packages:** MASS, tidyverse, caret, glmnet, pROC, tree, randomForest, e1071, ROCR, ISLR
+
+**Related:** [garment-productivity-powerbi](https://github.com/angelsilvar/garment-productivity-powerbi) visualizes the same data in Power BI.
